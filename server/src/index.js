@@ -1,8 +1,9 @@
 // Last Orders licence server: Cloudflare Worker + D1 (+ static pack site via assets).
 //
-//   GET  /buy?repo=&email=          -> 303 to Stripe Checkout
-//   POST /api/checkout               -> {id, url}
-//   POST /api/stripe/webhook         <- Stripe events (signed)
+//   GET  /buy?repo=&email=          -> 410 (payments closed; free scan only)
+//   POST /api/checkout               -> 410 (payments closed)
+//   POST /api/stripe/webhook         <- 410 (payments closed)
+//   POST /api/stripe-webhook, /webhook, /stripe/webhook -> 410 (old duplicate paths)
 //   GET  /success?session_id=        -> shows the key (fulfils idempotently if the webhook hasn't landed yet)
 //   GET  /cancel
 //   POST /api/licence/verify         <- CLI: {key, repo} -> short-lived signed token
@@ -308,7 +309,27 @@ export function createApp(deps = {}) {
     const c = ctxFor(request, env);
     try {
       if (path === "/healthz") return json({ ok: true, stripe_mode: (env.STRIPE_SECRET_KEY || "").includes("_live_") ? "live" : "test" });
+      // Free scan only: do not start Checkout or fulfil Stripe events.
+      // PAYMENTS_OPEN=1 is for tests only. Production leaves it unset.
+      // Also close older webhook aliases so a second Stripe endpoint (workers.dev
+      // or an old path) is disabled in code. Do not change the Stripe dashboard.
+      if (env.PAYMENTS_OPEN !== "1") {
+        const closed = new Set([
+          "/buy",
+          "/api/checkout",
+          "/api/stripe/webhook",
+          "/api/stripe-webhook",
+          "/webhook",
+          "/stripe/webhook",
+        ]);
+        if (closed.has(path) && (request.method === "POST" || request.method === "GET")) {
+          return json({ error: "disabled", message: "Last Orders payments are closed. The free scan is unchanged." }, 410);
+        }
+      }
       if (path === "/api/stripe/webhook" && request.method === "POST") return await webhook(c, request);
+      if ((path === "/api/stripe-webhook" || path === "/webhook" || path === "/stripe/webhook") && request.method === "POST") {
+        return await webhook(c, request);
+      }
       if (path === "/api/licence/verify" && request.method === "POST") return await verify(c, request);
       if (path === "/api/licence/public-key" && request.method === "GET") {
         const s = await loadSigningKey(env.LICENCE_SIGNING_KEY);

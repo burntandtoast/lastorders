@@ -23,6 +23,9 @@ migrations_dir = "migrations"
 
 
 [vars]
+# Payments are closed (free scan only). Unset or anything other than "1" makes /buy, /api/checkout
+# and the Stripe webhook paths (including older aliases) return 410. Do not change Stripe in the dashboard.
+# PAYMENTS_OPEN = "0"
 PRODUCT_NAME = "Last Orders"
 CLI_NAME = "lastorders"
 PRODUCT_CODE = "lastorders-repo"

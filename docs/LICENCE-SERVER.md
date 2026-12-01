@@ -1,5 +1,11 @@
 # Licence server and Stripe
 
+> **Free scan only (1 December 2026).** Checkout and the Stripe webhook are disabled in this Worker.
+> `GET /buy`, `POST /api/checkout`, `POST /api/stripe/webhook`, and older alias paths
+> (`POST /api/stripe-webhook`, `POST /webhook`, `POST /stripe/webhook`) return 410.
+> Do not change anything in the Stripe dashboard: leave products, prices and webhook endpoints as they are.
+> The free scan and the pack site are unchanged. Set `PAYMENTS_OPEN=1` only in tests.
+
 `server/` is a small Cloudflare Worker that sells, issues and checks licences, and also serves the
 pack site (`site/`). It has been built and tested locally only. **Nothing is deployed, and there are no
 Stripe, Resend or Cloudflare credentials anywhere in the repo.**
