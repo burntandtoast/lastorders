@@ -31,8 +31,8 @@ COUNT_LINE = re.compile(r"\d+ changes? in \d+ files?\. ")
 
 
 def _assert_summary(text: str) -> None:
-    assert "To get the reviewable patch plus the must-review list for this repo" in text
-    assert "/#pricing" in text and "/buy" not in text
+    assert "This is a free preview. It does not write a patch." in text
+    assert "/#pricing" not in text and "/buy" not in text and "£179" not in text
     for marker in PATCH_MARKERS:
         assert marker not in text
     lines = text.splitlines()

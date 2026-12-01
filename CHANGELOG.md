@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Free scan only (not released).** The landing page, README, Action docs, example workflow and scan/fix preview copy no longer sell a paid patch, list prices or refunds, or point people at `/buy`. GET `/buy` on the landing Worker redirects to `/#scan` and does not start Stripe Checkout. The licence Worker returns 410 on `/buy`, `/api/checkout`, `POST /api/stripe/webhook`, and older webhook aliases (`/api/stripe-webhook`, `/webhook`, `/stripe/webhook`). Stripe products and webhook endpoints in the dashboard are unchanged, and there is no PyPI release.
+
 - **Anthropic pack** (`anthropic` 2026.11.16.1, stable). Re-read the API parameter deprecations on 16 Nov 2026 (https://platform.claude.com/docs/en/about-claude/model-deprecations). Sampling findings now say the parameters will return a 400 on API version 2026-10-21 or later, and never that the call is broken or that it will fail. If the file sets an earlier anthropic-version, the warning says so (a sibling rule, so a 0.4.14 client can fetch this pack; the 0.4.14 schema rejects unknown rule fields such as append_notes). The free scan also flags the Vercel AI SDK Anthropic provider (`@ai-sdk/anthropic`). The recommended action is unchanged: omit the parameters and use prompting (in the fix plan, not the scan line). Landing page: a short Before 1 December section for the 30 Nov Sonnet 4.5 retirement and the sampling-parameter 400, with a Scan your repo button. Hero and other now-past dates use past tense (OpenAI switched off those models on 23 October 2026).
 
 - After a successful `scan`, the terminal summary and `scan.md` end with one line for The Burnt Brief (`utm_medium=cli`, `utm_content=post-scan-cli`). The CLI does not mention Listing Writer.

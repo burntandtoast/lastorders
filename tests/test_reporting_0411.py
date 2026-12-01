@@ -1,6 +1,6 @@
 """0.4.11: reporting only (from Chad's 0.4.10 review, 18 Oct 2026), plus the Go duplicate-id check.
 
-- scan.md and the Action job summary say the licensed patch can be smaller than the suggested
+- scan.md and the Action job summary say the free preview can be smaller than the suggested
   replacements (the scan can't run swap's duplicate checks; swap skips docs by default).
 - fix-plan.md and the client report no longer say "Automatic".
 - When the CLI cuts the swap warnings short, it says where the full list is.
@@ -33,7 +33,8 @@ def test_scan_report_and_job_summary_carry_the_patch_size_note(tmp_path):
     assert "It skips docs unless you pass `--include-docs`" in md
     assert len([l for l in md.splitlines() if NOTE in l]) == 1
     lines = md.rstrip().splitlines()
-    assert lines[-7] == "## Next steps" and lines[-1] == messages.MD_BRIEF
+    assert "## Next steps" in lines and lines[-1] == messages.MD_BRIEF
+    assert lines.index("## Next steps") >= len(lines) - 8
     assert md.index("## Next steps") > md.rindex("| `app.py`")
 
 
