@@ -79,14 +79,15 @@ def test_model_constant_outside_a_call_ignores_other_providers_calls(tmp_path):
     assert not [r for r in claude.rules if "sampling" in r]
 
 
-def test_terminal_summary_is_readable_and_points_at_pricing(tmp_path):
+def test_terminal_summary_is_readable_and_does_not_sell_a_patch(tmp_path):
     res = _scan(tmp_path, {"app.py": MIXED, "config.yaml": "default_model: claude-sonnet-4-5\n"},
                 today=dt.date(2026, 10, 23))
     text = terminal_summary(res, Path("out/scan.md"), Path("out/scan.json"))
     assert text.startswith("Found 3 retiring model IDs in 2 files (3 high risk). Fine-tunes: 0.")
     assert "Soonest shutdown: claude-sonnet-4-5" in text and "in 38 days" in text
     assert "{'" not in text and "packs:" not in text
-    assert messages.PRICE in text and "lastorders.burntandtoast.com/#pricing" in text and "/buy" not in text
+    assert "lastorders.burntandtoast.com" in text and "/buy" not in text
+    assert "£179" not in text and "/#pricing" not in text
     assert text.endswith(messages.SCAN_BRIEF) and "utm_medium=cli" in text and "utm_content=post-scan-cli" in text
     assert "Listing Writer" not in text and "£29" not in text
 
@@ -115,15 +116,16 @@ def test_scan_md_and_job_summary_end_with_next_steps(tmp_path):
     md, summary = to_markdown(res), to_summary_markdown(res)
     assert "## Next steps" in md and "### Next steps" in summary
     for text in (md, summary):
-        assert "£179" in text and "/#pricing" in text and "/buy" not in text
-    assert "Reviewable patch plus must-review list for this repo, £179" in summary.splitlines()[-1]
+        assert "£179" not in text and "/#pricing" not in text and "/buy" not in text
+    assert "lastorders.burntandtoast.com" in summary.splitlines()[-1]
+    assert "£179" not in summary.splitlines()[-1]
 
 
 def test_passive_copy_never_links_to_buy():
     for name in ("SCAN_NEXT_STEPS", "MD_NEXT_STEPS", "SUMMARY_FOOTER", "PREVIEW_PITCH", "MD_CLEAN", "SCAN_REMIND",
                  "SCAN_BRIEF", "MD_BRIEF"):
         assert "/buy" not in str(getattr(messages, name)), name
-    assert "/buy" in messages.NEEDS_LICENCE_TAIL and "£179" in messages.NEEDS_LICENCE_TAIL
+    assert "/buy" not in messages.NEEDS_LICENCE_TAIL and "£179" not in messages.NEEDS_LICENCE_TAIL
 
 
 def test_model_default_in_getenv_keeps_the_files_tool_signal(tmp_path):

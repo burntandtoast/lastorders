@@ -1,5 +1,5 @@
 # Landing page for Last Orders: lastorders.burntandtoast.com.
-# public/index.html is a copy of launch/landing-selfserve.html (Chad's original) plus the "Remind me" sign-up box.
+# public/index.html is the free-scan landing page.
 # Secret (never in this file): BUTTONDOWN_API_KEY  (wrangler secret put BUTTONDOWN_API_KEY)
 name = "lastorders-landing"
 main = "src/worker.js"
@@ -17,13 +17,9 @@ run_worker_first = ["/subscribe", "/buy", "/buy/", "/terms", "/terms/", "/succes
 [observability]
 enabled = true
 
-# /buy, /terms, /success, /cancel are handled by the licence Worker (server/), so customers only see this host.
-# BUY_OPEN = "1" (opened 16 Oct 2026). If it is not "1", GET /buy (and /buy/) 302s to /#remind instead of Stripe.
-# The pricing button is a static link to #remind as well, so opening checkout is two edits: set
-# BUY_OPEN = "1" in [vars] here, and point that button back at /buy. Then deploy this Worker.
-# Sandbox checkout while this is closed does not use lastorders.burntandtoast.com/buy. See docs/LICENCE-SERVER.md.
-[vars]
-BUY_OPEN = "1"
+# Last Orders is free-scan only. GET /buy (and /buy/) 302s to /#scan and never starts Stripe Checkout.
+# /terms, /success and /cancel may still reach the licence Worker for earlier purchases.
+# Do not set BUY_OPEN. Do not point any button at /buy.
 
 [[services]]
 binding = "LICENCE"

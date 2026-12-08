@@ -11,15 +11,20 @@ function env(overrides = {}) {
   };
 }
 
-test("pricing button points at checkout now payments are open", () => {
+test("the landing has no Buy, price or paid-fix copy, and points the hero button at the free scan", () => {
   const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
-  assert.match(html, /href="\/buy">Buy a licence · £179</);
+  const visible = html.replace(/<style[\s\S]*?<\/style>/g, " ");
+  const withoutBrief = visible.replace(/<section id="brief"[\s\S]*?<\/section>/, " ");
+  assert.match(html, /href="#scan">Run the free scan</);
+  assert.doesNotMatch(html, /href="\/buy"/);
+  assert.doesNotMatch(withoutBrief, /£179|£1,500|£3,500|Buy a licence|reviewable patch|Get the patch|#pricing|#licence|licence key/i);
+  assert.doesNotMatch(withoutBrief, /[\u2014\u2013\u00b7]/);
 });
 
 test("sub-nav, footer and past-deadline badges, with the Gemini API card unchanged", () => {
   const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
-  assert.match(html, /href="#licence">The patch</);
-  assert.match(html, /href="#pricing">Get the patch · £179</);
+  assert.match(html, /href="#report">Sample report</);
+  assert.match(html, /href="#scan">Run the free scan</);
   assert.match(html, /href="https:\/\/fieldwork\.burntandtoast\.com\/\?utm_source=lastorders&amp;utm_medium=footer"[^>]*>/);
   assert.match(html, /<span class="foot-label">AI Fieldwork<\/span><span class="foot-desc">A practical AI course<\/span>/);
   assert.match(html, /burntandtoast\/lastorders@v0\.4\.14/);
@@ -31,18 +36,18 @@ test("sub-nav, footer and past-deadline badges, with the Gemini API card unchang
   assert.match(dec, /gemini-2\.5-pro<\/code> routes to <code>gemini-3\.8-flash/);
 });
 
-test("/buy redirects to #remind until BUY_OPEN=1", async () => {
+test("/buy always redirects to the free scan and never starts checkout", async () => {
   const closed = await worker.fetch(new Request("https://lastorders.example/buy?repo=github.com/acme/shop"), env());
   assert.equal(closed.status, 302);
-  assert.equal(closed.headers.get("location"), "https://lastorders.example/#remind");
+  assert.equal(closed.headers.get("location"), "https://lastorders.example/#scan");
 
-  const slashed = await worker.fetch(new Request("https://lastorders.example/buy/"), env({ BUY_OPEN: "0" }));
+  const slashed = await worker.fetch(new Request("https://lastorders.example/buy/"), env());
   assert.equal(slashed.status, 302);
-  assert.equal(slashed.headers.get("location"), "https://lastorders.example/#remind");
+  assert.equal(slashed.headers.get("location"), "https://lastorders.example/#scan");
 
-  const open = await worker.fetch(new Request("https://lastorders.example/buy?repo=github.com/acme/shop"), env({ BUY_OPEN: "1" }));
-  assert.equal(open.status, 200);
-  assert.equal(await open.text(), "licence:/buy");
+  const evenIfOpen = await worker.fetch(new Request("https://lastorders.example/buy?repo=github.com/acme/shop"), env({ BUY_OPEN: "1" }));
+  assert.equal(evenIfOpen.status, 302);
+  assert.equal(evenIfOpen.headers.get("location"), "https://lastorders.example/#scan");
 });
 
 test("terms, success and cancel still reach the licence Worker", async () => {
@@ -107,7 +112,7 @@ test("public pages have a self-canonical; robots.txt points at sitemap.xml, whic
   assert.match(read("robots.txt"), /^Sitemap: https:\/\/lastorders\.burntandtoast\.com\/sitemap\.xml$/m);
   assert.match(read("robots.txt"), /^Disallow: \/buy$/m);
   const locs = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, ["https://lastorders.burntandtoast.com/", "https://lastorders.burntandtoast.com/client-report-sample", "https://lastorders.burntandtoast.com/terms"]);
+  assert.deepEqual(locs, ["https://lastorders.burntandtoast.com/", "https://lastorders.burntandtoast.com/client-report-sample"]);
 });
 
 test("Before 1 December section lists the two Anthropic items and a scan button", () => {
@@ -162,13 +167,12 @@ test("shutdown copy uses past tense for dates before 18 November 2026 and future
   assert.doesNotMatch(html, /they're switched off on 14 January/);
 });
 
-test("the done-for-you card has the standard price and no expired early bird", () => {
+test("the expired early bird and done-for-you prices are gone", () => {
   const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
-  const card = html.slice(html.indexOf("Done for you"), html.indexOf("Several repos or services"));
-  assert.match(card, /from £1,500/);
-  assert.match(card, /fine-tuned models from £3,500/);
-  assert.doesNotMatch(card, /Early bird/);
-  assert.doesNotMatch(card, /1,250/);
-  assert.doesNotMatch(card, /booked by 31 Oct/);
+  assert.doesNotMatch(html, /Early bird/);
+  assert.doesNotMatch(html, /1,250/);
+  assert.doesNotMatch(html, /booked by 31 Oct/);
   assert.doesNotMatch(html, /class="early"/);
+  assert.doesNotMatch(html, /Done for you/);
+  assert.doesNotMatch(html, /£1,500|£3,500/);
 });

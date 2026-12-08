@@ -34,7 +34,7 @@ inputs:
     description: "Python version to run the scan with."
     default: "3.12"
   fix-preview:
-    description: "Also print a per-file summary of model IDs that would change. With LASTORDERS_LICENCE, write the patch and run a simulated verify. Nothing is committed."
+    description: "Also print a per-file summary of model IDs that would change. Does not write a patch. Nothing is committed."
     default: "false"
   artifact-name:
     description: "Name of the uploaded artifact."
@@ -111,7 +111,7 @@ runs:
         out="$RUNNER_TEMP/lastorders"
         mkdir -p "$out"
         args=(fix "$BTM_PATH" --out "$out")
-        # The patch and simulated verify exist only when a licence key is set. No other env var enables them.
+        # If LASTORDERS_LICENCE is already set in a workflow, the CLI may still try its paid path. New docs do not ask for a key.
         if [ -n "${LASTORDERS_LICENCE:-}" ]; then
           args+=(--verify)
         fi

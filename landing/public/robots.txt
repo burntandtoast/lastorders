@@ -1,6 +1,6 @@
 # Last Orders (lastorders.burntandtoast.com)
 User-agent: *
-# /buy starts a Stripe Checkout session; /subscribe is a form endpoint. Success, cancel and error pages are noindex.
+# /buy is closed; keep it out of search. /subscribe is a form endpoint.
 Disallow: /buy
 Disallow: /subscribe
 

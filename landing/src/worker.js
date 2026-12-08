@@ -3,7 +3,7 @@
 // "Remind me" form: it adds the address to Buttondown tagged lastorders-waitlist, the same way the
 // Kits site does (cloudflare/handlers.js in the burntandtoast site). Secret: BUTTONDOWN_API_KEY.
 const TAG = "lastorders-waitlist";
-const LICENCE_PATHS = new Set(["/buy", "/terms", "/success", "/cancel"]);
+const LEGACY_LICENCE_PATHS = new Set(["/terms", "/success", "/cancel"]);
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 const MSG = {
   ok: "Thanks, you're on the list. Check your inbox for a confirmation email from Burnt & Toast.",
@@ -96,11 +96,11 @@ export default {
     if (url.pathname === "/faq" || url.pathname === "/faq/") {
       return new Response(null, { status: 301, headers: { location: `${url.origin}/#faq` } });
     }
-    // Customer-facing licence pages are served by the licence Worker (service binding), on this host.
     const path = url.pathname.replace(/\/+$/, "") || "/";
-    // Until live payments are switched on (env BUY_OPEN = "1"), /buy goes to the sign-up box instead of checkout.
-    if (path === "/buy" && env.BUY_OPEN !== "1") return Response.redirect(`${url.origin}/#remind`, 302);
-    if (LICENCE_PATHS.has(path)) return env.LICENCE.fetch(request);
+    // Payments are closed: never start Stripe Checkout. Old /buy links go to the free scan.
+    if (path === "/buy") return Response.redirect(`${url.origin}/#scan`, 302);
+    // Legacy licence pages (receipts or terms for earlier purchases) stay on the licence Worker.
+    if (LEGACY_LICENCE_PATHS.has(path)) return env.LICENCE.fetch(request);
     return env.ASSETS.fetch(request);
   },
 };

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Last Orders: free scan for retiring OpenAI, Claude and Gemini models | Burnt &amp; Toast</title>
 <link rel="icon" href="https://burntandtoast.com/favicon.svg" type="image/svg+xml">
-<meta name="description" content="Free scan in your own repo for retiring OpenAI, Anthropic Claude and Google Gemini model IDs (Vertex AI and the Gemini API), with the date each is switched off. Fix it yourself, buy a licence for a reviewable patch and regression report, or have us do it.">
+<meta name="description" content="Free scan in your own repo for retiring OpenAI, Anthropic Claude and Google Gemini model IDs (Vertex AI and the Gemini API), with the date each is switched off. Runs on your machine or in your own CI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lastorders.burntandtoast.com/">
 <link rel="canonical" href="https://lastorders.burntandtoast.com/">
 <meta property="og:title" content="Last Orders: free scan for retiring OpenAI, Claude and Gemini models">
-<meta property="og:description" content="Free scan in your own repo for retiring OpenAI, Anthropic Claude and Google Gemini model IDs (Vertex AI and the Gemini API), with the date each is switched off. Fix it yourself, buy a licence for a reviewable patch and regression report, or have us do it.">
+<meta property="og:description" content="Free scan in your own repo for retiring OpenAI, Anthropic Claude and Google Gemini model IDs (Vertex AI and the Gemini API), with the date each is switched off. Runs on your machine or in your own CI.">
 <meta property="og:image" content="https://lastorders.burntandtoast.com/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -250,21 +250,16 @@ code,kbd,samp,pre,.cmd,.cmd .c,.err-block,.report .bar{font-family:ui-monospace,
 <details class="menu"><summary><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7 H20 M4 12 H20 M4 17 H20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Menu</span></summary>
 <ul><li><a class="menu-play" href="https://lastorders.burntandtoast.com/">Last Orders</a></li><li><a href="https://burntandtoast.com/#games">Games</a></li><li><a href="https://burntandtoast.com/#studio">Studio</a></li><li><a href="https://burntandtoast.com/blog">Journal</a></li><li><a href="https://burntandtoast.com/#contact">Say hello</a></li></ul></details>
 </nav></div></header>
-<div class="subnav"><div class="wrap"><p class="title">Last Orders</p><nav aria-label="Last Orders"><a href="#december-cliff">Before 1 December</a><a href="#if-nothing">If you do nothing</a><a href="#scan">Free scan</a><a href="#problem">The problem</a><a href="#licence">The patch</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn" href="#pricing">Get the patch · £179</a></nav></div></div>
+<div class="subnav"><div class="wrap"><p class="title">Last Orders</p><nav aria-label="Last Orders"><a href="#december-cliff">Before 1 December</a><a href="#if-nothing">If you do nothing</a><a href="#scan">Free scan</a><a href="#problem">The problem</a><a href="#report">Sample report</a><a href="#faq">FAQ</a><a class="btn" href="#scan">Run the free scan</a></nav></div></div>
 
 <main>
 <div class="hero"><div class="wrap">
-  <span class="kicker">Last Orders · AI model retirements</span>
+  <span class="kicker">Last Orders: AI model retirements</span>
   <h1>Is your code pinned to an AI model that's being retired? Find out for free.</h1>
-  <p class="lede">Gemini 2.5 Pro, Flash and Flash-Lite retired on Vertex AI on 20&nbsp;October 2026. On the Gemini API, <code>gemini-2.5-pro</code> and <code>gemini-2.5-flash</code> auto-route on 1&nbsp;December 2026; <code>gemini-2.5-flash-lite</code> is not deprecated there. OpenAI switched off o1, o3-mini, o4-mini, gpt-3.5-turbo and some GPT-4o and GPT-4.1 snapshots on 23&nbsp;October 2026. The rest of GPT-4o and GPT-4.1 go on 14&nbsp;January 2027. Claude Sonnet 4.5 goes on 30&nbsp;November 2026. Last Orders scans your repo, on your machine or in your own CI, lists every retiring model ID and tells you the date that applies. The free scan does not write a patch. You can fix it yourself, buy a reviewable patch, or have us do it.</p>
+  <p class="lede">Gemini 2.5 Pro, Flash and Flash-Lite retired on Vertex AI on 20&nbsp;October 2026. On the Gemini API, <code>gemini-2.5-pro</code> and <code>gemini-2.5-flash</code> auto-route on 1&nbsp;December 2026; <code>gemini-2.5-flash-lite</code> is not deprecated there. OpenAI switched off o1, o3-mini, o4-mini, gpt-3.5-turbo and some GPT-4o and GPT-4.1 snapshots on 23&nbsp;October 2026. The rest of GPT-4o and GPT-4.1 go on 14&nbsp;January 2027. Claude Sonnet 4.5 goes on 30&nbsp;November 2026. Last Orders scans your repo, on your machine or in your own CI, lists every retiring model ID and tells you the date that applies. The scan is free and does not write a patch.</p>
   <div class="cta-row">
     <a class="btn" href="#scan">Run the free scan</a>
     <a class="btn ghost" href="#report">See a sample report</a>
-  </div>
-  <div class="ladder-hint">
-    <span><b>Free</b> scan</span>
-    <span><b>£179</b> per repo · reviewable patch + regression report</span>
-    <span><b>From £1,500</b> · we do it for you</span>
   </div>
 
 </div></div>
@@ -281,7 +276,7 @@ code,kbd,samp,pre,.cmd,.cmd .c,.err-block,.report .bar{font-family:ui-monospace,
 
 <section id="if-nothing" class="consequences"><div class="wrap">
   <h2>What happens if you do nothing</h2>
-  <p class="lede-soft">On the shutdown date the retired model stops working. OpenAI's own wording: at shut down, &ldquo;the model or endpoint will no longer be accessible.&rdquo; Anthropic's: &ldquo;Requests to retired models will fail.&rdquo; Anything still calling those IDs — a chatbot, a summariser, a classifier, a background automation — starts getting errors that day. In a queue or cron job that can look like silence until someone notices the backlog.</p>
+  <p class="lede-soft">On the shutdown date the retired model stops working. OpenAI's own wording: at shut down, &ldquo;the model or endpoint will no longer be accessible.&rdquo; Anthropic's: &ldquo;Requests to retired models will fail.&rdquo; Anything still calling those IDs (a chatbot, a summariser, a classifier, a background automation) starts getting errors that day. In a queue or cron job that can look like silence until someone notices the backlog.</p>
 
   <ol class="deadlines" aria-label="Shutdown dates">
     <li class="deadline"><span class="mark" aria-hidden="true"></span><div class="dl-card"><span class="next passed">Passed</span><b>20 Oct 2026</b><div class="what"><span class="who">Google</span><code>gemini-2.5-pro</code>, <code>gemini-2.5-flash</code> and <code>gemini-2.5-flash-lite</code> retired on Vertex AI. <code>gemini-2.5-flash-lite</code> is not deprecated on the Gemini API.</div><div class="repl">Vertex replacement: <code>gemini-3.8-flash</code> (Google also lists <code>gemini-3.5-flash</code>, <code>gemini-3.5-flash-lite</code> or <code>gemini-3.1-flash-lite</code>, depending on the model).</div></div></li>
@@ -304,7 +299,7 @@ code,kbd,samp,pre,.cmd,.cmd .c,.err-block,.report .bar{font-family:ui-monospace,
     <div class="cons-card"><h3>A hurried name-only swap breaks too</h3><p>Changing only the model string is not enough. In our own API checks, <code>gpt-6-luna</code> rejects <code>max_tokens</code>, and Chat Completions tool calls fail unless <code>reasoning_effort</code> is set to <code>none</code>.</p></div>
   </div>
 
-  <p class="err-label">A real error from our own API checks when a call is only renamed (not a post-shutdown error — this is what a name-only swap to <code>gpt-6-luna</code> returns today):</p>
+  <p class="err-label">A real error from our own API checks when a call is only renamed (not a post-shutdown error; this is what a name-only swap to <code>gpt-6-luna</code> returns today):</p>
   <div class="err-block">HTTP 400
 {
   "error": {
@@ -326,7 +321,7 @@ code,kbd,samp,pre,.cmd,.cmd .c,.err-block,.report .bar{font-family:ui-monospace,
         <li>Every pinned or aliased GPT-4o and GPT-4.1 model ID, plus the other OpenAI models with an announced shutdown (older GPT-4, GPT-3.5 and o-series models, the first GPT-5 and o3 snapshots, image, speech and transcription models), deprecated Anthropic Claude IDs and Google Gemini 2.5 IDs on Vertex AI and the Gemini API, in code (Python, JS/TS, R, PHP, Rust, C#, Go, EJS and shell), shebang scripts, <code>.http</code> request files, Jupyter notebooks, Makefiles, HTML <code>&lt;script&gt;</code> blocks, form values and Django templates, config (including <code>*.example</code> and <code>*.sample</code> templates), env templates, seeds, tests and docs (including MDX, R <code>.Rd</code> files and Cursor <code>.mdc</code> rules). Generated, minified and vendored files are collapsed to a single "skipped" line.</li>
         <li>Gemini 2.5 on Vertex AI (<code>gemini-2.5-pro</code>, <code>gemini-2.5-flash</code> and <code>gemini-2.5-flash-lite</code>), which retired on Vertex on 20&nbsp;October 2026. On the Gemini API, <code>gemini-2.5-pro</code> auto-routes to <code>gemini-3.8-flash</code> and <code>gemini-2.5-flash</code> auto-routes to <code>gemini-3.5-flash-lite</code> on 1&nbsp;December 2026. <code>gemini-2.5-flash-lite</code> is not deprecated on the Gemini API. The scan flags these IDs and does not rewrite them.</li>
         <li>The retirement date and the provider's recommended replacement for each one.</li>
-        <li>Fine-tuned model IDs, listed separately, because they need a plan rather than a patch.</li>
+        <li>Fine-tuned model IDs, listed separately, because they need their own plan.</li>
         <li>A risk level for each finding, so you know what to deal with first.</li>
         <li>Environment variables that pick the model at runtime, so you can check their live values.</li>
       </ul>
@@ -351,7 +346,7 @@ jobs:
           fail-on-high: true
           include-docs: true
           annotations: true</div>
-      <p class="note" style="margin-top:6px">Source and full instructions: <a href="https://github.com/burntandtoast/lastorders">https://github.com/burntandtoast/lastorders</a>. Posts a job summary and inline PR annotations; set <code>fail-on-high: true</code> to fail the build on high-risk findings. Other inputs: <code>path</code>, <code>packs</code>, <code>offline</code>, <code>packs-url</code>, <code>version</code>, <code>python-version</code>, <code>fix-preview</code>, <code>artifact-name</code>. No API key needed, no telemetry; pass <code>--offline</code> (or <code>offline: true</code>) for the bundled list. Without a licence, the free preview (<code>lastorders fix .</code>, or <code>fix-preview: true</code> in the Action) shows a per-file summary of what the fix would change, for example <code>app/summarise.py: 1 change (gpt-4o-2024-08-06 -&gt; gpt-6-luna)</code>. It does not write a diff.</p>
+      <p class="note" style="margin-top:6px">Source and full instructions: <a href="https://github.com/burntandtoast/lastorders">https://github.com/burntandtoast/lastorders</a>. Posts a job summary and inline PR annotations; set <code>fail-on-high: true</code> to fail the build on high-risk findings. Other inputs: <code>path</code>, <code>packs</code>, <code>offline</code>, <code>packs-url</code>, <code>version</code>, <code>python-version</code>, <code>fix-preview</code>, <code>artifact-name</code>. No API key needed, no telemetry; pass <code>--offline</code> (or <code>offline: true</code>) for the bundled list. The free preview (<code>lastorders fix .</code>, or <code>fix-preview: true</code> in the Action) shows a per-file summary of what would change, for example <code>app/summarise.py: 1 change (gpt-4o-2024-08-06 -&gt; gpt-6-luna)</code>. It does not write a diff.</p>
     </div>
   </div>
 </div></section>
@@ -369,27 +364,19 @@ jobs:
   </div>
 </div></section>
 
-<section id="licence" class="alt"><div class="wrap">
+<section id="report-section" class="alt"><div class="wrap">
   <div class="grid g2" style="align-items:start">
     <div>
-      <h2>Then fix it yourself, with the licence</h2>
-      <p class="intro">If the scan finds work to do, a one-off licence for that repo unlocks a reviewable patch, a must-review list of anything it couldn't safely change, and a before-and-after report. You run it, you review it, you merge it.</p>
-      <ul class="ticks">
-        <li><b>The swap patch.</b> <code>fix</code> rewrites the model ID and the settings that break, as a reviewable patch for Python and JS/TS. Nothing is edited behind your back. Anything it can't safely change — fine-tunes, Assistants, legacy function calls, and model IDs still defined in a price list, migration, dropdown or duplicate entry — it leaves alone and puts on a must-review list rather than guessing. On some repos that list is the whole result.</li>
-        <li><b>Covers 23 October as well as January.</b> From version 0.4.5, the fix also switches what it safely can of the OpenAI models switched off on 23&nbsp;October 2026 (<code>o1</code>, <code>o3-mini</code>, <code>o4-mini</code>, <code>gpt-3.5-turbo</code>, <code>gpt-4</code>, <code>gpt-4-turbo</code>, <code>gpt-4.1-nano</code> and <code>gpt-4o-2024-05-13</code>) to <code>gpt-5.6-luna</code>, <code>gpt-5.6-sol</code> or <code>gpt-5.6-terra</code>, makes the same parameter fixes those models need, and lists the rest for review. We tested those fixes live against all three on 16&nbsp;October. <code>o1-pro</code>, image and audio models and fine-tunes are flagged, not changed.</li>
-        <li><b>The parameter fixes.</b> <code>max_tokens</code> becomes <code>max_completion_tokens</code>; calls using <code>temperature</code>, <code>top_p</code> or <code>logprobs</code>, and Chat Completions tool calls, get <code>reasoning_effort: "none"</code>. The fix aims to make the settings changes and the model switch together, but a call can still end up with one change and not the other (for example, <code>max_tokens</code> renamed to <code>max_completion_tokens</code> on a call it left on <code>gpt-4o</code>). Anything it can't change safely goes on the must-review list, so review the patch before you merge it.</li>
-        <li><b>The regression report.</b> A command builds a starter test file from the model calls the scan finds. You trim it to 10 to 20 real examples, then run them on the old model and the new one with your own API key. Each case is marked pass, drift or fail.</li>
-        <li><b>Future retirements.</b> Last Orders reads a retirement list we keep up to date, so the same repo is covered the next time OpenAI retires something.</li>
-      </ul>
-      <p class="note" style="margin-top:18px">In a test on our own sample repo (a small test project we wrote ourselves, not customer code), all 4 patched calls were accepted by <code>gpt-6-luna</code>, while all 3 changed calls were rejected outright without the fix.</p>
-      <div class="card private" style="margin-top:22px"><h3>Your code never leaves you</h3><p>Everything runs on your machine or in your own CI, against OpenAI with your own API key. There's no telemetry, and your code and prompts never leave your machine. The only things Last Orders ever contacts us for are the retirement list and a check that your licence key is valid. Prefer no network at all? Pass <code>--offline</code> and it uses the bundled list instead.</p></div>
+      <h2>What a scan can look like</h2>
+      <p class="intro">The free scan lists every retiring model ID it finds, the date that applies, and a risk level. It runs on your machine or in your own CI. Your code never leaves you.</p>
+      <div class="card private" style="margin-top:22px"><h3>Your code never leaves you</h3><p>Everything runs on your machine or in your own CI. There's no telemetry, and your code and prompts never leave your machine. The only thing Last Orders ever contacts us for is the retirement list. Prefer no network at all? Pass <code>--offline</code> and it uses the bundled list instead.</p></div>
     </div>
     <div id="report">
       <div class="report">
-        <div class="bar">client-report.html · live run</div>
+        <div class="bar">client-report.html, live run</div>
         <table>
           <tr><th>Check</th><th>Before → after</th><th>Status</th></tr>
-          <tr><td>Model references</td><td>17 found in 8 files · 7 high-risk · 1 fine-tune</td><td><span class="pill fix">Scan</span></td></tr>
+          <tr><td>Model references</td><td>17 found in 8 files, 7 high-risk, 1 fine-tune</td><td><span class="pill fix">Scan</span></td></tr>
           <tr><td><code>ticket-summary-refund</code> (structured)</td><td>tags fields differ</td><td><span class="pill chg">Drift</span></td></tr>
           <tr><td><code>ticket-summary-question</code> (structured)</td><td>tags differ</td><td><span class="pill chg">Drift</span></td></tr>
           <tr><td><code>book-table-simple</code> (tool call)</td><td>no material difference</td><td><span class="pill ok">Pass</span></td></tr>
@@ -399,84 +386,20 @@ jobs:
         </table>
         <div class="foot">Live run on our own fictional sample repo (Acme Widgets). Real <code>gpt-4o-2024-08-06</code> vs <code>gpt-6-luna</code> responses via Chat Completions, 15&nbsp;October 2026. Eval: 2/6 cases passing; drift means the new output differs and needs a human look. <a href="client-report-sample.html">See the full sample report</a>.</div>
       </div>
-    </div>
   </div>
-</div></section>
-
-<section id="dfy"><div class="wrap">
-  <h2>Or have us do it</h2>
-  <p class="intro">Some teams would rather hand it over, and fine-tuned models need judgement more than a patch. We work on a copy or a branch, and hand back something you can review and merge.</p>
-  <div class="grid g3">
-    <div class="card"><h3>A branch, ready to review</h3><p>One pull request with the model swap and the code changes, each commit doing one thing.</p></div>
-    <div class="card"><h3>A suite built from your real prompts</h3><p>We record current behaviour while the old model still runs, then re-run it on the replacement and fix prompts or schemas until every drift is understood.</p></div>
-    <div class="card"><h3>A short handover</h3><p>The regression report, the test set to keep, and half a page in plain English: what we did and what to watch for.</p></div>
-  </div>
-</div></section>
-
-<section id="pricing" class="alt"><div class="wrap">
-  <h2>Pricing</h2>
-  <p class="intro">Start free and only pay if you need more. The licence is sold through Stripe Managed Payments with Link as merchant of record, and the £179 includes any VAT or sales tax due. Done-for-you prices are final: we aren't VAT registered, so there's no VAT to add.</p>
-  <div class="grid g3p grid">
-    <div class="card price rung">
-      <span class="num">1</span>
-      <span class="tier">Free scan</span>
-      <h3>Find out where you stand</h3>
-      <div class="amt">£0</div>
-      <div class="per">CLI or GitHub Action · no sign-up</div>
-      <ul class="ticks">
-        <li>Every retiring model ID, with its date and replacement</li>
-        <li>Fine-tunes and risky call sites flagged</li>
-        <li>Runs in your repo; your code stays put</li>
-      </ul>
-      <a class="btn" href="#scan">Run the free scan</a>
-    </div>
-    <div class="card price featured rung">
-      <span class="num">2</span>
-      <span class="tier">Self-serve licence</span>
-      <h3>Reviewable patch + regression report</h3>
-      <div class="amt">£179</div>
-      <div class="per">per repo · one-off, not a subscription · tax included</div>
-      <ul class="ticks">
-        <li><code>fix</code> writes a reviewable patch for Python and JS/TS</li>
-        <li>Covers the 23 October 2026 OpenAI shutdowns as well as 14 January 2027</li>
-        <li>Fixes for <code>max_tokens</code>, sampling parameters and Chat Completions tool calls; flags fine-tunes, Assistants, legacy function calls and anything else it couldn't safely change</li>
-        <li>Starter test file from the scan, trimmed by you to 10–20 real examples</li>
-        <li>Before-and-after report on your code, with your API key</li>
-        <li>One licence per GitHub repo (monorepos included)</li>
-        <li>Kept current for future retirements</li>
-      </ul>
-      <a class="btn ghost" href="/buy">Buy a licence · £179</a>
-      <p class="note" style="margin-top:10px">Full refund if the key has never been activated and you ask within 14 days of purchase. After activation, a refund only if the fix fails on your repo and we can't resolve it within 5 working days. <a href="/terms">Licence terms and refund policy</a></p>
-    </div>
-    <div class="card price premium rung">
-      <span class="num">3</span>
-      <span class="tier">Done for you</span>
-      <h3>We do the migration</h3>
-      <div class="amt">from £1,500</div>
-      <div class="per">fixed price, agreed after the scan · fine-tuned models from £3,500</div>
-      <ul class="ticks">
-        <li>Everything in the licence, done by us on a branch</li>
-        <li>Test suite built from your real prompts and tools</li>
-        <li>Fine-tunes: a snapshot of what yours does now, your options set out plainly, and the chosen route measured against it</li>
-      </ul>
-      <a class="btn" href="mailto:hello@burntandtoast.com?subject=Done-for-you%20migration">Email us</a>
-    </div>
-  </div>
-  <p class="note">Several repos or services? Email us and we'll quote plainly. No retainers, nothing to sign up to.</p>
 </div></section>
 
 <section id="faq"><div class="wrap">
   <h2>Questions</h2>
   <p class="intro">If yours isn't here, email us. A person reads it.</p>
-  <details><summary>Is the scan really free? What's the catch?</summary><p>It's free, with no account and no card. It tells you which models are affected and when. Without a licence, the free preview shows a per-file summary of what the fix would change. It does not write a diff. You only pay if you want the reviewable patch and the regression report, or want us to do the work.</p></details>
-  <details><summary>Does my code leave my machine?</summary><p>No. The scan and the licensed fix both run where your code already is, on your laptop or in your own CI. There's no telemetry, and your code and prompts never leave your machine. The only contact with us is to fetch the retirement list and check a licence key; pass <code>--offline</code> to use the bundled list instead. The regression report calls OpenAI with your own API key, so your prompts go to OpenAI as they do today and nowhere else.</p></details>
-  <details><summary>Can't we just change the model name ourselves?</summary><p>Often you can, and the scan will say so. The traps are tool calls on Chat Completions (which need <code>reasoning_effort</code> set to <code>none</code> on <code>gpt-6-luna</code>), <code>max_tokens</code> (which <code>gpt-6-luna</code> rejects outright), sampling parameters that only work with <code>reasoning_effort: "none"</code>, fine-tunes, and quiet output drift. The report exists so you can see whether any of those apply to you.</p></details>
-  <details><summary>Can I change the settings first and switch models later?</summary><p>No. GPT-4o and GPT-4.1 reject <code>reasoning_effort</code>, and <code>gpt-6-luna</code> needs it (and rejects <code>max_tokens</code>), so the settings changes and the model switch must ship together in one change. Found in our own API checks. The licensed fix aims to keep them together, but it doesn't guarantee it on every call: it can, for example, rename <code>max_tokens</code> on a call it leaves on <code>gpt-4o</code> (which the old model accepts). Anything it can't change safely goes on the must-review list. Review the patch before you merge it.</p></details>
-  <details><summary>We use a fine-tuned GPT-4o or GPT-4.1 model. What happens?</summary><p>Fine-tuned models follow their base model's schedule, so they will be switched off on 14 January 2027. <code>gpt-6-luna</code> can't be fine-tuned, and new fine-tuning jobs stop on 6 January 2027. The scan will list your fine-tunes, but the licence won't patch them, because there's nothing to patch them to. That's what the fine-tune tier (from £3,500) is for. Get in touch early, because some routes need that 6 January date.</p></details>
-  <details><summary>We're on <code>gpt-4.1-nano</code> or <code>gpt-4o-2024-05-13</code>.</summary><p>Those were switched off on 23 October 2026. If you still call them, run the scan today. OpenAI recommends <code>gpt-5.6-luna</code> for <code>gpt-4.1-nano</code> and <code>gpt-5.6-sol</code> for <code>gpt-4o-2024-05-13</code>. The licensed fix switches what it safely can, with the parameter changes they need, in Python and JS/TS, and lists anything it couldn't change for you to review. If you'd rather we did it, email us and we'll move you up the queue.</p></details>
+  <details><summary>Is the scan really free? What's the catch?</summary><p>It's free, with no account and no card. It tells you which models are affected and when. The free preview shows a per-file summary of what would change. It does not write a diff.</p></details>
+  <details><summary>Does my code leave my machine?</summary><p>No. The scan runs where your code already is, on your laptop or in your own CI. There's no telemetry, and your code and prompts never leave your machine. The only contact with us is to fetch the retirement list; pass <code>--offline</code> to use the bundled list instead.</p></details>
+  <details><summary>Can't we just change the model name ourselves?</summary><p>Often you can, and the scan will say so. The traps are tool calls on Chat Completions (which need <code>reasoning_effort</code> set to <code>none</code> on <code>gpt-6-luna</code>), <code>max_tokens</code> (which <code>gpt-6-luna</code> rejects outright), sampling parameters that only work with <code>reasoning_effort: "none"</code>, fine-tunes, and quiet output drift.</p></details>
+  <details><summary>Can I change the settings first and switch models later?</summary><p>No. GPT-4o and GPT-4.1 reject <code>reasoning_effort</code>, and <code>gpt-6-luna</code> needs it (and rejects <code>max_tokens</code>), so the settings changes and the model switch must ship together in one change. Found in our own API checks.</p></details>
+  <details><summary>We use a fine-tuned GPT-4o or GPT-4.1 model. What happens?</summary><p>Fine-tuned models follow their base model's schedule, so they will be switched off on 14 January 2027. <code>gpt-6-luna</code> can't be fine-tuned, and new fine-tuning jobs stop on 6 January 2027. The scan will list your fine-tunes. Get in touch early if you want a hand, because some routes need that 6 January date.</p></details>
+  <details><summary>We're on <code>gpt-4.1-nano</code> or <code>gpt-4o-2024-05-13</code>.</summary><p>Those were switched off on 23 October 2026. If you still call them, run the scan today. OpenAI recommends <code>gpt-5.6-luna</code> for <code>gpt-4.1-nano</code> and <code>gpt-5.6-sol</code> for <code>gpt-4o-2024-05-13</code>.</p></details>
   <details><summary>OpenAI's API shows no shutdown date for our model. Are we safe?</summary><p>Not necessarily. The <code>shutdown_date</code> field on OpenAI's List models endpoint is still empty for the GPT-4o and 4.1 batch, even though those snapshots retire on 14&nbsp;January 2027. Earlier retirements (such as <code>gpt-4.1-nano</code> and <code>gpt-4o-2024-05-13</code>) do show a date. Last Orders works from OpenAI's deprecations page, not just that field.</p></details>
-  <details><summary>What won't the scan find?</summary><p>Model IDs built at runtime (say <code>"gpt-" + version</code>) or stored only in a database. It does list environment variables that choose the model, so you can check their live values. If you want certainty, check your OpenAI usage for calls to GPT-4o or 4.1 after you deploy. The free scan can also overstate the size of the patch: some IDs it shows as a plain replacement are ones the licensed fix keeps (for example, where renaming would create a duplicate entry) and lists for review instead. In our test on 38 public repos, that was 274 rows. Generated files are skipped by both. The free <code>lastorders swap .</code> preview shows the real per-file count.</p></details>
-  <details><summary>What does "per repo" mean?</summary><p>One licence covers one GitHub repository, monorepos included, and future retirements in that same repo. If you've got lots of repos, email us and we'll sort something sensible.</p></details>
+  <details><summary>What won't the scan find?</summary><p>Model IDs built at runtime (say <code>"gpt-" + version</code>) or stored only in a database. It does list environment variables that choose the model, so you can check their live values. If you want certainty, check your OpenAI usage for calls to GPT-4o or 4.1 after you deploy. Generated files are skipped. The free <code>lastorders swap .</code> preview shows a per-file count of IDs that would change, and can be smaller than the scan table (for example where renaming would create a duplicate entry, or in docs unless you pass <code>--include-docs</code>).</p></details>
   <details><summary>Does it cover Anthropic as well as OpenAI?</summary><p>Yes. The free scan reads an Anthropic migration pack too. Claude Sonnet 4.5 (<code>claude-sonnet-4-5-20250929</code>) is deprecated and retires on 30&nbsp;November 2026; Anthropic recommends <code>claude-sonnet-5-5</code>. That date is for the Claude API; Amazon Bedrock and Google Cloud set their own, which the scan doesn't cover. Source: Anthropic's <a href="https://docs.anthropic.com/en/docs/about-claude/model-deprecations">model deprecations</a> page, checked 15 October 2026. It also flags Gemini 2.5 IDs and does not rewrite them. On Vertex AI, <code>gemini-2.5-pro</code>, <code>gemini-2.5-flash</code> and <code>gemini-2.5-flash-lite</code> retired on 20&nbsp;October 2026. On the Gemini API, <code>gemini-2.5-pro</code> auto-routes to <code>gemini-3.8-flash</code> and <code>gemini-2.5-flash</code> auto-routes to <code>gemini-3.5-flash-lite</code> on 1&nbsp;December 2026; <code>gemini-2.5-flash-lite</code> is not deprecated there. Sources: Vertex <a href="https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions">model versions</a> (16&nbsp;October 2026) and <a href="https://ai.google.dev/gemini-api/docs/deprecations">Gemini API deprecations</a> (4&nbsp;November 2026).</p></details>
   <details><summary>Who are you?</summary><p>Burnt and Toast Studios Ltd, a small, self-funded games studio in the UK. We use AI heavily in our own work, so we've done this to our own code. Same rule as our games: kind to your time, no tricks.</p></details>
 </div></section>
@@ -497,7 +420,7 @@ jobs:
 
 <section class="contact"><div class="wrap">
   <h2>Run the free scan</h2>
-  <p>It's quick, and tells you whether you've anything to do before 30 November, 1 December or 14 January. Questions, or want us to handle it? Email <a href="mailto:hello@burntandtoast.com" style="color:var(--golden)">hello@burntandtoast.com</a>.</p>
+  <p>It's quick, and tells you whether you've anything to do before 30 November, 1 December or 14 January. Questions? Email <a href="mailto:hello@burntandtoast.com" style="color:var(--golden)">hello@burntandtoast.com</a>.</p>
   <a class="btn" href="#scan">Run the free scan</a>
   <div class="remind" id="remind">
     <p>Want a heads-up when more models are due to retire? Get one email before each future shutdown date, with the models affected and what to switch to.</p>
@@ -542,11 +465,11 @@ jobs:
         <nav aria-labelledby="f-games"><h2 id="f-games">Games</h2><ul><li><a href="https://burntandtoast.com/inland-light/">Inland Light <span class="foot-badge">Out 31 Oct</span></a></li><li><a href="https://burntandtoast.com/halt-branch-line/">Halt! Branch Line</a></li><li><a href="https://dartistry.app/" rel="noopener">Dartistry</a></li><li><a href="https://hawfold.com/" rel="noopener">Hawfold</a></li><li><a href="https://burntandtoast.com/#games">All games</a></li></ul></nav>
         <nav aria-labelledby="f-studio"><h2 id="f-studio">Studio</h2><ul><li><a href="https://burntandtoast.com/blog">Journal</a></li><li><a href="https://burntandtoast.com/press/">Press kits</a></li><li><a href="mailto:hello@burntandtoast.com">Contact</a></li></ul></nav>
         <nav aria-labelledby="f-more-from-us"><h2 id="f-more-from-us">More from us</h2><ul><li><a class="foot-with-note" href="https://lastorders.burntandtoast.com/"><span class="foot-label">Last Orders</span><span class="foot-desc">Retiring AI model scan</span></a></li><li><a class="foot-with-note" href="https://fieldwork.burntandtoast.com/?utm_source=lastorders&amp;utm_medium=footer" rel="noopener"><span class="foot-label">AI Fieldwork</span><span class="foot-desc">A practical AI course</span></a></li><li><a class="foot-with-note" href="https://deals.burntandtoast.com/" rel="noopener"><span class="foot-label">Burnt Deals</span><span class="foot-desc">PC game deals</span></a></li><li><a class="foot-with-note" href="https://kits.burntandtoast.com/" rel="noopener"><span class="foot-label">Kits</span><span class="foot-desc">AI kits for estate agents</span></a></li></ul></nav>
-        <nav aria-labelledby="f-help"><h2 id="f-help">Help</h2><ul><li><a href="https://burntandtoast.com/support/">Support</a></li><li><a href="https://burntandtoast.com/legal/">Privacy</a></li><li><a href="https://lastorders.burntandtoast.com/terms">Last Orders terms and refunds</a></li></ul></nav>
+        <nav aria-labelledby="f-help"><h2 id="f-help">Help</h2><ul><li><a href="https://burntandtoast.com/support/">Support</a></li><li><a href="https://burntandtoast.com/legal/">Privacy</a></li></ul></nav>
       </div>
     </div>
     <div class="foot-bottom">
-      <div><p>© 2026 Burnt and Toast Studios Ltd · Company no. 17334149 · 71-75 Shelton Street, London WC2H 9JQ</p><p class="foot-note"><a href="mailto:hello@burntandtoast.com">hello@burntandtoast.com</a> · <a href="/terms">Terms and refunds</a> · Model dates from <a href="https://platform.openai.com/docs/deprecations">OpenAI's deprecations page</a>, <a href="https://docs.anthropic.com/en/docs/about-claude/model-deprecations">Anthropic's</a>, <a href="https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions">Google Cloud's</a> and the <a href="https://ai.google.dev/gemini-api/docs/deprecations">Gemini API</a>. We're not affiliated with any of them.</p></div>
+      <div><p>© 2026 Burnt and Toast Studios Ltd, Company no. 17334149, 71-75 Shelton Street, London WC2H 9JQ</p><p class="foot-note"><a href="mailto:hello@burntandtoast.com">hello@burntandtoast.com</a>. Model dates from <a href="https://platform.openai.com/docs/deprecations">OpenAI's deprecations page</a>, <a href="https://docs.anthropic.com/en/docs/about-claude/model-deprecations">Anthropic's</a>, <a href="https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions">Google Cloud's</a> and the <a href="https://ai.google.dev/gemini-api/docs/deprecations">Gemini API</a>. We're not affiliated with any of them.</p></div>
       <a href="#top">Back to top</a>
     </div>
   </div>

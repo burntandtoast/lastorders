@@ -83,6 +83,7 @@ export async function makeEnv(overrides = {}) {
     LICENCE_SIGNING_KEY: JSON.stringify(await devSigningKey()),
     ADMIN_TOKEN: "admin-token-that-is-long-enough-123",
     PUBLIC_BASE_URL: "https://licence.example.test",
+    PAYMENTS_OPEN: "1",
     ...overrides,
   };
 }
