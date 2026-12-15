@@ -1,6 +1,6 @@
 {
   "index_format": 1,
-  "generated": "2026-11-16",
+  "generated": "2026-12-15",
   "packs": [
     {
       "provider": "anthropic",
@@ -50,11 +50,11 @@
     {
       "provider": "openai",
       "name": "OpenAI API",
-      "version": "2026.10.16.2",
+      "version": "2026.12.15.1",
       "status": "stable",
       "pack_format": 1,
       "url": "packs/openai.json",
-      "sha256": "e04a251b845f2d72934f95cda0c036ae04deac82ca62b0acba2df468e9e76c37"
+      "sha256": "3470ed80bde1fd48c05f0f475e83380f5b9f05bc494649bc3c4fa2f76968d477"
     }
   ]
 }

@@ -33,7 +33,7 @@ def test_r_roxygen_comments_and_strings_are_reported():
     assert len(qmd) == 1 and qmd[0].kind == "comment" and qmd[0].risk == "low"
 
 
-def test_generated_and_vendored_collapse_and_do_not_fail_ci(tmp_path, capsys):
+def test_generated_and_vendored_collapse_and_do_not_fail_ci(tmp_path, capsys, monkeypatch):
     root = FIX / "memorix"
     res = _scan(root)
     assert {f.file for f in res.findings} == {"src/keep.ts"}
@@ -54,6 +54,18 @@ def test_generated_and_vendored_collapse_and_do_not_fail_ci(tmp_path, capsys):
     assert "skipped_generated" in res.to_dict()
     assert "## Generated and vendored files" in to_markdown(res)
 
+    # The CLI uses the real date. On 15 Dec 2026, gpt-4o is 30 days from 14 Jan 2027,
+    # which this pack treats as high, so --fail-on-high would exit 2. Pin the clock to
+    # TODAY, the same day _scan uses, so this checks generated files rather than the window.
+    import datetime as dt
+    from migration_kit import scanner
+
+    class _Date(dt.date):
+        @classmethod
+        def today(cls):
+            return TODAY
+
+    monkeypatch.setattr(scanner.dt, "date", _Date)
     out = tmp_path / "out"
     assert main(["scan", str(root), "--out", str(out), "--fail-on-high", "--offline"]) == 0
     text = capsys.readouterr().out

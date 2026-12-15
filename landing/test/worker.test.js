@@ -155,7 +155,12 @@ test("shutdown copy uses past tense for dates before 18 November 2026 and future
   assert.match(card("<b>11 Dec 2026</b>", "<b>6 Jan 2027</b>"), /snapshots will be switched off/);
   assert.match(card("<b>6 Jan 2027</b>", "<b>14 Jan 2027</b>"), /snapshots will be switched off/);
   assert.match(card("<b>14 Jan 2027</b>", "<b>20 Jan 2027</b>"), /snapshots will be removed/);
-  assert.match(card("<b>20 Jan 2027</b>", "<b>26 Feb 2027</b>"), /models will be switched off/);
+  assert.match(card("<b>20 Jan 2027</b>", "<b>10 Feb 2027</b>"), /models will be switched off/);
+  const image2 = card("<b>10 Feb 2027</b>", "<b>26 Feb 2027</b>");
+  assert.match(image2, /<span class="who">OpenAI<\/span><code>gpt-image-2<\/code> and <code>gpt-image-2-2026-04-21<\/code> will be switched off/);
+  assert.match(image2, /Replacement: <code>gpt-image-2\.6-sunburst<\/code> or <code>gpt-image-2\.6-flare<\/code>/);
+  assert.ok(html.indexOf("<b>20 Jan 2027</b>") < html.indexOf("<b>10 Feb 2027</b>"));
+  assert.ok(html.indexOf("<b>10 Feb 2027</b>") < html.indexOf("<b>26 Feb 2027</b>"));
   assert.match(card("<b>26 Feb 2027</b>", "<b>1 Apr 2027</b>"), /will be switched off/);
   assert.match(card("<b>1 Apr 2027</b>", 'id="scan"'), /will be switched off/);
   const afterOct = html.slice(html.indexOf("<b>30 Nov 2026</b>"));
