@@ -3,12 +3,13 @@
   "pack_format": 1,
   "provider": "openai",
   "name": "OpenAI API",
-  "version": "2026.10.16.2",
-  "updated": "2026-10-16",
+  "version": "2026.12.15.1",
+  "updated": "2026-12-15",
   "status": "stable",
   "notes": [
     "Facts transcribed from OpenAI's docs on the date in `sources`, plus our own live API checks (confidence 'live-tested'). Re-verify before acting.",
-    "23 Oct 2026 chat and reasoning models are in the default mapping. Live check 16 Oct 2026 (probes/probe_56-result.json): on Chat Completions, gpt-5.6-luna, gpt-5.6-sol and gpt-5.6-terra match gpt-6-luna. The fixer renames max_tokens to max_completion_tokens and sets reasoning_effort to none for sampling parameters and Chat Completions tools, in the same change as the model switch. Responses calls with those parameters are flagged. reasoning_effort 'max' is rejected and left in place. o1-pro, gpt-image-1, fine-tunes, Assistants, legacy Completions, audio and already-shut-down models stay flag-only."
+    "23 Oct 2026 chat and reasoning models are in the default mapping. Live check 16 Oct 2026 (probes/probe_56-result.json): on Chat Completions, gpt-5.6-luna, gpt-5.6-sol and gpt-5.6-terra match gpt-6-luna. The fixer renames max_tokens to max_completion_tokens and sets reasoning_effort to none for sampling parameters and Chat Completions tools, in the same change as the model switch. Responses calls with those parameters are flagged. reasoning_effort 'max' is rejected and left in place. o1-pro, gpt-image-1, fine-tunes, Assistants, legacy Completions, audio and already-shut-down models stay flag-only.",
+    "15 Dec 2026: flag-only rows for gpt-image-2 and gpt-image-2-2026-04-21, from Upcoming deprecations, shutdown 2027-02-10, replacement gpt-image-2.6-sunburst or gpt-image-2.6-flare. Other rows were not re-transcribed, so the deprecations source checked date stays 2026-10-16."
   ],
   "sources": [
     {
@@ -611,6 +612,28 @@
       "confidence": "confirmed",
       "note": "Image model. Do not map to a text model.",
       "map_automatically": false
+    },
+    {
+      "id": "gpt-image-2",
+      "shutdown": "2027-02-10",
+      "replacement": "gpt-image-2.6-sunburst or gpt-image-2.6-flare",
+      "section": "Upcoming deprecations",
+      "confidence": "confirmed",
+      "note": "Image model. Do not map to a text model.",
+      "map_automatically": false,
+      "match": "exact",
+      "source": "deprecations"
+    },
+    {
+      "id": "gpt-image-2-2026-04-21",
+      "shutdown": "2027-02-10",
+      "replacement": "gpt-image-2.6-sunburst or gpt-image-2.6-flare",
+      "section": "Upcoming deprecations",
+      "confidence": "confirmed",
+      "note": "Image model. Do not map to a text model.",
+      "map_automatically": false,
+      "match": "exact",
+      "source": "deprecations"
     },
     {
       "id": "gpt-4o-transcribe",
